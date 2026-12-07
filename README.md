@@ -69,5 +69,6 @@ notebooks/
 2. Download the IEEE-CIS files from Kaggle.
 3. Place the downloaded files in `data/raw/`.
 4. Open `notebooks/01_dataset_intake_and_preprocessing.ipynb` in JupyterLab and follow the notebook cells.
+5. Open `notebooks/02_model_training_and_comparison.ipynb` and follow its modeling workflow.
 
 The raw dataset and generated processed files are not included in the repository. A local Python environment with the notebook’s required packages is needed to run the analysis.
