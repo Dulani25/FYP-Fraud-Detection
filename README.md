@@ -60,6 +60,7 @@ data/
   processed/    # Generated split files and processed data; excluded from Git
 notebooks/
   01_dataset_intake_and_preprocessing.ipynb
+  02_model_training_and_comparison.ipynb
 ```
 
 ## Getting started
