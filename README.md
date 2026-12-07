@@ -1,42 +1,34 @@
-# Cost-Sensitive Comparison of Class-Imbalance Methods for Fraud Detection
+# Cost-Sensitive Fraud Detection
 
-This repository contains the development work for a final-year project investigating how class-imbalance handling methods affect fraud detection when evaluated using both classification metrics and financial cost.
+This project studies how class-imbalance methods affect credit card fraud detection, with a focus on **Total Business Cost**. The project uses the ULB credit card fraud dataset only.
 
-## Datasets
+## Dataset
 
-The project uses two labelled datasets:
+The dataset contains European card transactions from September 2013. The `Class` column is the target: `1` indicates fraud and `0` indicates a legitimate transaction. The data is highly imbalanced.
 
-- **ULB Credit Card Fraud Detection:** [Kaggle dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
-- **IEEE-CIS Fraud Detection:** [Kaggle competition data](https://www.kaggle.com/competitions/ieee-fraud-detection/data)
+Download the dataset from Kaggle and place the ZIP file in `data/raw/`. Raw data is excluded from Git.
 
-Download the datasets from Kaggle and place the ZIP files in `data/raw/`:
+## Project progress
 
-- `creditcard.csv.zip`
-- `ieee-fraud-detection.zip`
+- Inspected the dataset structure, class balance, and missing values.
+- Created a stratified 80/20 train-test split using random seed 42.
+- Separated the target from the features.
+- Applied initial standard scaling, fit on the training data and applied to the test data.
+- Further preprocessing and model comparisons are still in progress.
 
-The dataset files and processed data are excluded from Git and are not stored in this repository.
+## Planned work
 
-## Planned comparison
-
-The project plans to compare class-imbalance handling approaches, including resampling and cost-sensitive learning. Methods and evaluation choices will be documented as the implementation progresses.
-
-## Current progress
-
-- Dataset intake and initial profiling completed.
-- Stratified training and test splits created and saved locally.
-- Initial ULB feature scaling started.
-- IEEE-CIS categorical-feature handling remains under review.
+Compare selected class-imbalance approaches using the same training and test split. Evaluate fraud detection with appropriate classification metrics and Total Business Cost. Keep the test set separate from training and model selection.
 
 ## Repository structure
 
 ```text
 data/
-  raw/          Dataset ZIP files (local; not committed)
-  processed/    Split files and processed data (local; not committed)
-notebooks/
-  01_dataset_intake_and_preprocessing.ipynb
+  raw/          # Downloaded dataset files; excluded from Git
+  processed/    # Generated data files; excluded from Git
+notebooks/      # Analysis and preprocessing notebooks
 ```
 
-## Reproducibility
+## Notebook
 
-The saved train/test splits use stratified sampling with random seed `42`. The split files are stored locally under `data/processed/` and are not included in the repository.
+Start with `notebooks/01_dataset_intake_and_preprocessing.ipynb` for the dataset review and preprocessing work.
