@@ -34,16 +34,28 @@ Download the IEEE-CIS archive and place it at `data/raw/ieee-fraud-detection.zip
 
 ## Progress
 
-- Reviewed and compared the ULB and IEEE-CIS datasets, then selected IEEE-CIS for the project.
-- Profiled the IEEE-CIS transaction table, including class balance, missing values, feature types and categorical fields.
-- Created stratified 80/20 train/test ID splits using random seed 42: 472,432 training rows and 118,108 test rows, with no ID overlap.
-- Reviewed numeric-coded category fields. The modeling data currently has 372 numeric and 20 categorical features.
-- The training split has 55 features with more than 80% missing values and 2 with more than 90% missing values.
-- Defined fold-specific preprocessing: median imputation with missingness indicators for numeric features; a missing-category marker and one-hot encoding for categorical features; and grouping categories seen fewer than 10 times.
-- Checked preprocessing on the first cross-validation fold. It was fitted on 377,945 training rows and applied to 94,487 validation rows. Both outputs had 4,841 finite features.
-- Recorded the environment and dataset archive details in `requirements.txt` and `docs/setup_and_dataset_record.md`.
+- Reviewed the ULB Credit Card Fraud and IEEE-CIS datasets; selected IEEE-CIS for the experiments.
+- Profiled the IEEE-CIS transaction data and created a stratified 80/20 train/test ID split using random seed 42.
+- Built leakage-safe preprocessing for numeric and categorical features. A five-fold check confirmed the preprocessing is fitted within each fold and produces finite features.
+- Trained an unweighted XGBoost baseline with five-fold stratified cross-validation on the training partition.
+- Evaluated the fixed baseline once on the held-out test partition.
 
-The IEEE-CIS training target contains 569,877 non-fraud transactions and 20,663 fraud transactions. The saved train/test ID files preserve the stratified split and can be used to recreate the partitions from the original transaction table.
+### Baseline results
+
+| Evaluation | Average precision | ROC-AUC |
+|---|---:|---:|
+| Five-fold cross-validation mean | 0.6827 | 0.9342 |
+| Held-out test partition | 0.6988 | 0.9349 |
+
+At a probability threshold of 0.5 on the held-out test partition, precision was 0.8958 and recall was 0.4849 (TN=113,742; FP=233; FN=2,129; TP=2,004). This threshold is recorded as a baseline reference; cost-based threshold selection remains future work.
+
+The baseline used XGBoost 3.4.1 with no class weighting or resampling. The exact configuration and experiment outputs are recorded in `notebooks/02_model_training_and_comparison.ipynb`.
+
+### Remaining work
+
+- Compare the planned class-imbalance methods using the same training data and evaluation process.
+- Document and justify the business-cost assumptions, then evaluate Total Business Cost and threshold sensitivity.
+- Record limitations and interpret the final results against the project research questions.
 
 ## Planned work
 
