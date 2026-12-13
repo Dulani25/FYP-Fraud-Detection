@@ -4,3 +4,4 @@ scikit-learn==1.9.1
 scipy==1.18.1
 jupyterlab==4.6.7
 ipykernel==7.4.0
+xgboost==3.4.1
